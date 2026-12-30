@@ -1,24 +1,16 @@
-#!/usr/bin/env python3
-"""Print the guest book entry stored beside this script."""
-
 import os
-import sys
+from pathlib import Path
 
-# Resolve entry.txt relative to this file, not the working directory,
-# so `python3 /path/to/main.py` works from anywhere.
-HERE = os.path.dirname(os.path.abspath(__file__))
-ENTRY = os.path.join(HERE, "entry.txt")
+output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+output_dir.mkdir(parents=True, exist_ok=True)
 
+ENTRY = """Day one: I opened the little shop before sunrise, nervous, with fresh bread, paper flowers, and a bell that rang too loudly. Only three people came, but each one stayed to talk.
 
-def read_entry():
-    """Return the full guest book text, wherever the caller runs from."""
-    with open(ENTRY, encoding="utf-8") as f:
-        return f.read()
+Day two: Rain kept the street quiet, so I made tea for Mrs. Lee next door, fixed the crooked sign, and swept the step twice. A child traded a blue marble for a postcard and promised to return.
 
+Day three: The sun came back, and so did my first customers, bringing friends. We sold out of bread by noon, and the bell no longer sounded too loud. Three days is not long, but it is enough to begin. — M.
+"""
 
-def main():
-    sys.stdout.write(read_entry())
-
-
-if __name__ == "__main__":
-    main()
+out = output_dir / "entry.txt"
+out.write_text(ENTRY, encoding="utf-8")
+print(ENTRY, end="")
