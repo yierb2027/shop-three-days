@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Print the guest-book entry kept beside this script."""
+"""Print the guest book entry stored beside this script."""
 
-from pathlib import Path
+import os
+import sys
 
-# Resolve so the entry is found beside this file from any working directory.
-ENTRY = Path(__file__).resolve().parent / "entry.txt"
+# Resolve entry.txt relative to this file, not the working directory,
+# so `python3 /path/to/main.py` works from anywhere.
+HERE = os.path.dirname(os.path.abspath(__file__))
+ENTRY = os.path.join(HERE, "entry.txt")
+
+
+def read_entry():
+    """Return the full guest book text, wherever the caller runs from."""
+    with open(ENTRY, encoding="utf-8") as f:
+        return f.read()
 
 
 def main():
-    try:
-        text = ENTRY.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        raise SystemExit(f"Guest book entry not found: {ENTRY}") from None
-    print(text, end="" if text.endswith("\n") else "\n")
+    sys.stdout.write(read_entry())
 
 
 if __name__ == "__main__":
